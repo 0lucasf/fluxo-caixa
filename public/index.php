@@ -6,7 +6,7 @@ exigirLogin();
 
 $caixa = new Caixa(conectar());
 $mes = texto($_GET['mes'] ?? '') ?: date('Y-m');
-if (!preg_match('/^\d{4}-\d{2}$/', $mes)) {
+if (!mesValido($mes)) {
     $mes = date('Y-m');
 }
 $nomeMes = DateTime::createFromFormat('Y-m-d', $mes . '-01')->format('m/Y');

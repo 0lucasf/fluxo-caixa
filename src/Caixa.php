@@ -138,17 +138,28 @@ class Caixa
      */
     public function excluirLancamento(int $id): ?string
     {
-        $stmt = $this->pdo->prepare('SELECT conta_id FROM lancamentos WHERE id = ?');
+        $this->pdo->beginTransaction();
+        try {
+        $stmt = $this->pdo->prepare('SELECT conta_id FROM lancamentos WHERE id = ? FOR UPDATE');
         $stmt->execute([$id]);
         $contaId = $stmt->fetchColumn();
         if ($contaId === false) {
+            $this->pdo->rollBack();
             return 'Lançamento não encontrado.';
         }
         if ($contaId !== null) {
+            $this->pdo->rollBack();
             return 'Esse lançamento veio da baixa de uma conta. Desfaça a baixa na tela de contas.';
         }
         $this->pdo->prepare('DELETE FROM lancamentos WHERE id = ?')->execute([$id]);
+        $this->pdo->commit();
         return null;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 
     public function contas(?string $tipo, ?string $status): array

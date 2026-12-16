@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $mes = texto($_GET['mes'] ?? '');
-if ($mes !== '' && !preg_match('/^\d{4}-\d{2}$/', $mes)) {
+if ($mes !== '' && !mesValido($mes)) {
     $mes = '';
 }
 $tipo = texto($_GET['tipo'] ?? '');

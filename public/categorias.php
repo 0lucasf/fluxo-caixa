@@ -9,6 +9,11 @@ $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     conferirCsrf();
+    if (!consumirTokenFormulario('nova_categoria')) {
+        recado('Esse cadastro já foi enviado (clique duplo?).');
+        header('Location: categorias.php');
+        exit;
+    }
     $nome = trim(texto($_POST['nome'] ?? ''));
     $tipo = texto($_POST['tipo'] ?? '');
     if ($nome === '') {
@@ -66,6 +71,7 @@ require __DIR__ . '/_cabecalho.php';
 <h2>Nova categoria</h2>
 <form class="caixa-form" method="post">
     <?= campoCsrf() ?>
+    <?= campoTokenFormulario('nova_categoria') ?>
     <div class="grade">
         <div class="campo">
             <label for="nome">Nome *</label>

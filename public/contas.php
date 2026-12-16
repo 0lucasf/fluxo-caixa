@@ -16,8 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $data = texto($_POST['data'] ?? '');
         $forma = texto($_POST['forma_pagamento'] ?? '');
         $valor = lerValor(texto($_POST['valor_baixa'] ?? ''));
-        $dataOk = DateTime::createFromFormat('Y-m-d', $data);
-        if (!$dataOk || $dataOk->format('Y-m-d') !== $data) {
+        if (!dataValida($data)) {
             $erro = 'Data da baixa inválida.';
         } elseif (!isset(Caixa::FORMAS[$forma])) {
             $erro = 'Forma de pagamento inválida.';

@@ -17,6 +17,11 @@ $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     conferirCsrf();
+    if (!consumirTokenFormulario('novo_lancamento')) {
+        recado('Esse formulário já foi enviado (clique duplo?). Confira na lista antes de lançar de novo.');
+        header('Location: lancamentos.php');
+        exit;
+    }
     foreach (array_keys($valores) as $campo) {
         $valores[$campo] = trim(texto($_POST[$campo] ?? ''));
     }
@@ -34,8 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($valor === null || $valor <= 0) {
         $erros[] = 'Informe um valor válido maior que zero (ex.: 286,40).';
     }
-    $data = DateTime::createFromFormat('Y-m-d', $valores['data']);
-    if (!$data || $data->format('Y-m-d') !== $valores['data']) {
+    if (!dataValida($valores['data'])) {
         $erros[] = 'Data inválida.';
     }
     if (!isset(Caixa::FORMAS[$valores['forma_pagamento']])) {
@@ -80,6 +84,7 @@ require __DIR__ . '/_cabecalho.php';
 
 <form class="caixa-form" method="post">
     <?= campoCsrf() ?>
+    <?= campoTokenFormulario('novo_lancamento') ?>
     <div class="grade">
         <div class="campo">
             <label for="tipo">Tipo</label>

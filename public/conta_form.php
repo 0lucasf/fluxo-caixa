@@ -16,6 +16,11 @@ $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     conferirCsrf();
+    if (!consumirTokenFormulario('nova_conta')) {
+        recado('Esse formulário já foi enviado (clique duplo?). Confira na lista antes de lançar de novo.');
+        header('Location: contas.php');
+        exit;
+    }
     foreach (array_keys($valores) as $campo) {
         $valores[$campo] = trim(texto($_POST[$campo] ?? ''));
     }
@@ -33,8 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($valor === null || $valor <= 0) {
         $erros[] = 'Informe um valor válido maior que zero (ex.: 1.200,00).';
     }
-    $vencimento = DateTime::createFromFormat('Y-m-d', $valores['vencimento']);
-    if (!$vencimento || $vencimento->format('Y-m-d') !== $valores['vencimento']) {
+    if (!dataValida($valores['vencimento'])) {
         $erros[] = 'Data de vencimento inválida.';
     }
 
@@ -78,6 +82,7 @@ require __DIR__ . '/_cabecalho.php';
 
 <form class="caixa-form" method="post">
     <?= campoCsrf() ?>
+    <?= campoTokenFormulario('nova_conta') ?>
     <div class="grade">
         <div class="campo">
             <label for="tipo">Tipo</label>

@@ -132,11 +132,57 @@ function lerValor(string $valor): ?float
     if (!preg_match('/^\d+(\.\d{1,2})?$/', $valor)) {
         return null;
     }
-    return round((float) $valor, 2);
+    $numero = round((float) $valor, 2);
+    // As colunas de dinheiro são DECIMAL(10,2): acima disso o banco recusa.
+    return $numero > 99999999.99 ? null : $numero;
 }
 
 // Escapa % e _ para a busca tratar os curingas como texto comum.
 function escaparLike(string $termo): string
 {
     return addcslashes($termo, '%_\\');
+}
+
+// Data AAAA-MM-DD de verdade (30/02 não passa) e num ano razoável.
+function dataValida(string $data): bool
+{
+    $d = DateTime::createFromFormat('Y-m-d', $data);
+    return $d !== false
+        && $d->format('Y-m-d') === $data
+        && (int) $d->format('Y') >= 2000
+        && (int) $d->format('Y') <= 2100;
+}
+
+// Mês AAAA-MM de verdade (mês 13 não passa).
+function mesValido(string $mes): bool
+{
+    return preg_match('/^(\d{4})-(\d{2})$/', $mes, $m) === 1
+        && (int) $m[1] >= 2000 && (int) $m[1] <= 2100
+        && (int) $m[2] >= 1 && (int) $m[2] <= 12;
+}
+
+/**
+ * Token de uso único para formulário de cadastro: se a pessoa clicar
+ * duas vezes em salvar (ou reenviar a página), o segundo envio é
+ * reconhecido e não duplica o registro.
+ */
+function campoTokenFormulario(string $nome): string
+{
+    $token = bin2hex(random_bytes(16));
+    $_SESSION['form_tokens'][$nome][] = $token;
+    // Guarda só os últimos, para a sessão não crescer sem fim.
+    $_SESSION['form_tokens'][$nome] = array_slice($_SESSION['form_tokens'][$nome], -10);
+    return '<input type="hidden" name="form_token" value="' . e($token) . '">';
+}
+
+function consumirTokenFormulario(string $nome): bool
+{
+    $token = texto($_POST['form_token'] ?? '');
+    $guardados = $_SESSION['form_tokens'][$nome] ?? [];
+    $pos = array_search($token, $guardados, true);
+    if ($token === '' || $pos === false) {
+        return false;
+    }
+    unset($_SESSION['form_tokens'][$nome][$pos]);
+    return true;
 }
