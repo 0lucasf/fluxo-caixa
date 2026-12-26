@@ -1,3 +1,8 @@
+-- Garante UTF-8 na importação mesmo se o cliente MySQL/MariaDB
+-- estiver com charset padrão latin1 (senão os acentos dos
+-- exemplos entram duplicados: "Pão" vira "PÃ£o").
+SET NAMES utf8mb4;
+
 -- Fluxo de caixa — banco MySQL/MariaDB
 -- Importe com: mysql -u root -p fluxo_caixa < database.sql
 -- Pode importar de novo sem duplicar os exemplos.
