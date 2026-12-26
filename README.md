@@ -1,5 +1,7 @@
 # Fluxo de caixa
 
+[![CI](https://github.com/0lucasf/fluxo-caixa/actions/workflows/ci.yml/badge.svg)](https://github.com/0lucasf/fluxo-caixa/actions/workflows/ci.yml)
+
 Controle financeiro simples para um pequeno comércio: o que entrou, o que
 saiu, o que ainda vai vencer. Muita lojinha controla isso num caderno ou
 numa planilha que ninguém atualiza — aí o boleto vence, o aluguel atrasa e
@@ -14,6 +16,14 @@ nunca conta dinheiro que ainda não entrou.
 É um projeto de estudo/portfólio, em PHP puro com MySQL, sem framework.
 Não confundir com o [controle-fiado](https://github.com/0lucasf/controle-fiado),
 que é a caderneta de crédito dos clientes; este aqui é o caixa da empresa.
+
+
+## Telas
+
+Capturas reais do sistema rodando localmente, com os dados fictícios de exemplo do `database.sql`:
+
+![Painel do caixa com saldo e contas urgentes](docs/screenshots/painel.png)
+![Contas a pagar e a receber](docs/screenshots/contas.png)
 
 ## O que ele faz
 
@@ -77,3 +87,96 @@ database.sql    tabelas + categorias e exemplos
   é controle interno, não sistema contábil.
 - Conta parcelada precisa ser cadastrada parcela a parcela.
 - Testado com PHP 8.3 e MariaDB 10.11.
+
+## Modelagem do banco
+
+```mermaid
+erDiagram
+    CATEGORIAS ||--o{ CONTAS : classifica
+    CATEGORIAS ||--o{ LANCAMENTOS : classifica
+    CONTAS ||--o| LANCAMENTOS : "baixa gera"
+    USUARIOS { int id PK
+        string email UK
+        string senha }
+    CATEGORIAS { int id PK
+        string nome
+        string tipo "entrada ou saida" }
+    CONTAS { int id PK
+        string tipo "pagar ou receber"
+        decimal valor
+        date vencimento
+        string status
+        decimal valor_baixa }
+    LANCAMENTOS { int id PK
+        string tipo
+        decimal valor
+        date data
+        int conta_id FK }
+```
+
+## Regras de negócio e exemplo
+
+- **Conta ≠ lançamento**: conta é promessa com vencimento; lançamento é
+  dinheiro que já passou pelo caixa. O saldo só conta lançamento.
+- **Baixa**: registra data, forma e valor real (pode diferir do previsto
+  por juros/desconto) e cria o lançamento na mesma transação. Exemplo:
+  conta a pagar de R$ 764,30 baixada por R$ 780,00 com juros gera saída de
+  R$ 780,00 no caixa — o saldo reflete o que saiu de verdade.
+- **Desfazer baixa** apaga o lançamento gerado e reabre a conta;
+  lançamento vindo de baixa não se exclui direto, para os dois lados
+  continuarem batendo.
+- Painel separa saldo geral, entradas/saídas do mês, aberto a pagar e a
+  receber, com alerta de vencidas e vencendo em 7 dias.
+
+## Segurança e erros
+
+- Login com `password_verify` sobre hash bcrypt; a senha de exemplo do
+  `database.sql` é pública de propósito (dado fictício de estudo) e
+  **precisa ser trocada** antes de qualquer uso real.
+- Sessão com cookie `httponly`/`samesite=Lax`, regeneração do ID no login
+  e token CSRF nos formulários que gravam dados.
+- Consultas com prepared statements do PDO e saída escapada com
+  `htmlspecialchars` (sem brecha de XSS pelos campos de texto).
+- O `config.php` fica fora do Git pelo `.gitignore`. Para uso real, crie
+  um usuário MySQL/MariaDB próprio, só com acesso a este banco, em vez de
+  usar o `root` — em instalações Debian/Ubuntu o `root` do MariaDB usa
+  autenticação pelo socket do sistema e a conexão do PHP com
+  `root`/senha vazia é recusada (`Access denied for user 'root'@'localhost'`).
+- Validação é feita no servidor; quando uma regra recusa a operação, a
+  tela mostra o motivo e mantém o que foi digitado.
+
+## Backup e atualização de um banco existente
+
+O `database.sql` cria tabelas com `IF NOT EXISTS` e os exemplos só entram
+se ainda não existirem, então importar de novo não duplica os dados de
+exemplo — mas ele **não é ferramenta de migração**: mudança de estrutura
+num banco com dados reais deve ser um script de `ALTER TABLE` separado,
+testado antes numa cópia.
+
+Backup e restauração com as ferramentas oficiais:
+
+```bash
+mysqldump -u <usuario> -p fluxo_caixa > backup-AAAA-MM-DD.sql
+mysql -u <usuario> -p fluxo_caixa < backup-AAAA-MM-DD.sql   # restaura por cima: confira o banco alvo antes
+```
+
+Antes de qualquer atualização de estrutura: backup, teste do script numa
+cópia restaurada, e só então aplicação no banco em uso.
+
+## Testes
+
+Não há suíte automatizada ainda. O CI confere a sintaxe PHP (`php -l`) e
+importa o `database.sql` num MariaDB limpo (reimportar não duplica os
+exemplos). Roteiro manual reproduzível:
+
+1. Entrar com o usuário de exemplo: o painel abre com saldo, mês e a
+   conta vencida do exemplo em alerta.
+2. Baixar uma conta com valor diferente do previsto e conferir o
+   lançamento criado e o saldo.
+3. Desfazer a baixa e confirmar que a conta reabriu e o lançamento sumiu.
+4. Conferir o resumo do mês por categoria.
+
+## Licença e autoria
+
+Feito por Lucas França como projeto de estudo/portfólio. Licença MIT —
+veja o arquivo [LICENSE](LICENSE).
