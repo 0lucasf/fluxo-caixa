@@ -90,29 +90,9 @@ database.sql    tabelas + categorias e exemplos
 
 ## Modelagem do banco
 
-```mermaid
-erDiagram
-    CATEGORIAS ||--o{ CONTAS : classifica
-    CATEGORIAS ||--o{ LANCAMENTOS : classifica
-    CONTAS ||--o| LANCAMENTOS : "baixa gera"
-    USUARIOS { int id PK
-        string email UK
-        string senha }
-    CATEGORIAS { int id PK
-        string nome
-        string tipo "entrada ou saida" }
-    CONTAS { int id PK
-        string tipo "pagar ou receber"
-        decimal valor
-        date vencimento
-        string status
-        decimal valor_baixa }
-    LANCAMENTOS { int id PK
-        string tipo
-        decimal valor
-        date data
-        int conta_id FK }
-```
+![Diagrama entidade-relacionamento do fluxo de caixa: categoria é opcional em contas e lançamentos (categoria_id aceita NULL) e conta_id do lançamento também aceita NULL sem chave única, então no banco uma conta pode ter zero ou muitos lançamentos; é a aplicação que, na baixa, gera exatamente um lançamento por conta. Usuarios é tabela isolada, só de login.](docs/diagrams/modelo-de-dados.svg)
+
+Leitura do diagrama: a cardinalidade foi conferida no `database.sql` — FK marcada `NULL` é opcional (0..1) e campo sem marca é `NOT NULL`. O quadro inferior separa o que o **banco** garante (FK, `CHECK`, trigger, `ENUM`) do que a **aplicação** garante (regra no PHP). Fonte editável (Mermaid): [docs/diagrams/modelo-de-dados.mmd](docs/diagrams/modelo-de-dados.mmd).
 
 ## Regras de negócio e exemplo
 

@@ -1,0 +1,41 @@
+%% Fonte editável do diagrama em modelo-de-dados.svg
+%% Cardinalidade conferida em database.sql: FK NULL = lado opcional (|o).
+erDiagram
+    CATEGORIAS |o--o{ CONTAS : "classifica (FK NULL)"
+    CATEGORIAS |o--o{ LANCAMENTOS : "classifica (FK NULL)"
+    CONTAS |o--o{ LANCAMENTOS : "baixa gera (app; FK NULL)"
+    CATEGORIAS {
+        int id PK
+        string nome
+        string tipo
+    }
+    CONTAS {
+        int id PK
+        string tipo
+        string descricao
+        int categoria_id FK "NULL"
+        decimal valor
+        date vencimento
+        string status
+        date baixada_em "NULL"
+        string forma_pagamento "NULL"
+        decimal valor_baixa "NULL"
+        datetime criado_em
+    }
+    USUARIOS {
+        int id PK
+        string nome
+        string email UK
+        string senha
+    }
+    LANCAMENTOS {
+        int id PK
+        string tipo
+        int categoria_id FK "NULL"
+        string descricao
+        decimal valor
+        date data
+        string forma_pagamento "NULL"
+        int conta_id FK "NULL"
+        datetime criado_em
+    }

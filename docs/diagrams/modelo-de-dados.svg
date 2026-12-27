@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1081" width="1080" height="1081" role="img" aria-labelledby="t d">
+<title id="t">Fluxo de caixa — modelo de dados</title><desc id="d">Diagrama entidade-relacionamento do fluxo de caixa: categoria é opcional em contas e lançamentos (categoria_id aceita NULL) e conta_id do lançamento também aceita NULL sem chave única, então no banco uma conta pode ter zero ou muitos lançamentos; é a aplicação que, na baixa, gera exatamente um lançamento por conta. Usuarios é tabela isolada, só de login.</desc>
+<style>
+  .bg{fill:#f6f8fb} .card{fill:#ffffff;stroke:#c3cede;stroke-width:1.5}
+  .group{fill:#eef3f9;stroke:#b9c8dc;stroke-width:1.5;stroke-dasharray:7 5}
+  .title{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:30px;font-weight:700;fill:#0f2233}
+  .subtitle{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16.5px;font-weight:400;fill:#486581}
+  .head{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:19px;font-weight:700;fill:#ffffff}
+  .headsub{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:400;fill:#dbeafe}
+  .field{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;font-weight:400;fill:#16324a}
+  .ftype{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;font-weight:400;fill:#627d98}
+  .tag{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:700;fill:#0b6e6e}
+  .null{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:700;fill:#b45309}
+  .rowline{stroke:#e6edf5;stroke-width:1}
+  .rel{fill:none;stroke:#33506e;stroke-width:2.2}
+  .relapp{fill:none;stroke:#b45309;stroke-width:2.2;stroke-dasharray:8 6}
+  .card-n{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;font-weight:700;fill:#0f2233}
+  .chip{fill:#ffffff;stroke:#b9c8dc;stroke-width:1.2}
+  .chiptxt{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14.5px;font-weight:600;fill:#243b53}
+  .notehead{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16.5px;font-weight:700;fill:#0f2233}
+  .note{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15.5px;font-weight:400;fill:#334e68}
+  .boxhead{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17.5px;font-weight:700;fill:#0f2233}
+  .boxline{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:400;fill:#334e68}
+  .boxmono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:400;fill:#334e68}
+  .grouplabel{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:700;fill:#33506e}
+  .arrow{fill:#33506e} .arrowapp{fill:#b45309}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0b1420} .card{fill:#122033;stroke:#33506e}
+    .group{fill:#0e1a2b;stroke:#33506e}
+    .title{fill:#eaf2fb} .subtitle{fill:#9fb3c8}
+    .field{fill:#dbeafe} .ftype{fill:#8aa5bd} .tag{fill:#5eead4} .null{fill:#fbbf24}
+    .rowline{stroke:#1e344d} .rel{stroke:#9fb3c8} .relapp{stroke:#f59e0b}
+    .card-n{fill:#eaf2fb} .chip{fill:#122033;stroke:#33506e} .chiptxt{fill:#dbeafe}
+    .notehead{fill:#eaf2fb} .note{fill:#b8cadd}
+    .boxhead{fill:#eaf2fb} .boxline{fill:#b8cadd} .boxmono{fill:#b8cadd}
+    .grouplabel{fill:#9fb3c8} .arrow{fill:#9fb3c8} .arrowapp{fill:#f59e0b}
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1080" height="1081" rx="18"/>
+<text class="title" x="40" y="48" text-anchor="start">Fluxo de caixa — modelo de dados</text>
+<text class="subtitle" x="40" y="78" text-anchor="start">MySQL/MariaDB · InnoDB · database.sql  ·  campo sem marca = NOT NULL  ·  NULL = aceita nulo</text>
+<line x1="40" y1="96" x2="1040" y2="96" stroke="#0b6e6e" stroke-width="3"/>
+<polyline class="rel" points="456,214 624,214"/>
+<circle cx="456" cy="214" r="4.5" class="arrow"/>
+<circle cx="624" cy="214" r="4.5" class="arrow"/>
+<polyline class="rel" points="126,269 126,311 578,311 578,639 624,639"/>
+<circle cx="126" cy="269" r="4.5" class="arrow"/>
+<circle cx="624" cy="639" r="4.5" class="arrow"/>
+<polyline class="rel" points="834,485 834,569"/>
+<circle cx="834" cy="485" r="4.5" class="arrow"/>
+<circle cx="834" cy="569" r="4.5" class="arrow"/>
+<rect class="card" x="36" y="128" width="420" height="141" rx="14"/>
+<path d="M36 142 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0369a1"/>
+<text class="head" x="54" y="158" text-anchor="start">categorias</text>
+<text class="headsub" x="440" y="157" text-anchor="end">UK (nome, tipo)</text>
+<text class="field" x="54" y="196" text-anchor="start">id</text>
+<text class="ftype" x="440" y="196" text-anchor="end">int  PK</text>
+<line x1="50" y1="204" x2="442" y2="204" class="rowline"/>
+<text class="field" x="54" y="223" text-anchor="start">nome</text>
+<text class="ftype" x="440" y="223" text-anchor="end">varchar</text>
+<line x1="50" y1="231" x2="442" y2="231" class="rowline"/>
+<text class="field" x="54" y="250" text-anchor="start">tipo</text>
+<text class="ftype" x="440" y="250" text-anchor="end">enum</text>
+<rect class="card" x="624" y="128" width="420" height="357" rx="14"/>
+<path d="M624 142 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0369a1"/>
+<text class="head" x="642" y="158" text-anchor="start">contas</text>
+<text class="headsub" x="1028" y="157" text-anchor="end">a pagar / a receber</text>
+<text class="field" x="642" y="196" text-anchor="start">id</text>
+<text class="ftype" x="1028" y="196" text-anchor="end">int  PK</text>
+<line x1="638" y1="204" x2="1030" y2="204" class="rowline"/>
+<text class="field" x="642" y="223" text-anchor="start">tipo</text>
+<text class="ftype" x="1028" y="223" text-anchor="end">enum</text>
+<line x1="638" y1="231" x2="1030" y2="231" class="rowline"/>
+<text class="field" x="642" y="250" text-anchor="start">descricao</text>
+<text class="ftype" x="1028" y="250" text-anchor="end">varchar</text>
+<line x1="638" y1="258" x2="1030" y2="258" class="rowline"/>
+<text class="field" x="642" y="277" text-anchor="start">categoria_id</text>
+<text class="ftype" x="964" y="277" text-anchor="end">int  FK</text>
+<text class="null" x="1028" y="277" text-anchor="end">NULL</text>
+<line x1="638" y1="285" x2="1030" y2="285" class="rowline"/>
+<text class="field" x="642" y="304" text-anchor="start">valor</text>
+<text class="ftype" x="1028" y="304" text-anchor="end">decimal</text>
+<line x1="638" y1="312" x2="1030" y2="312" class="rowline"/>
+<text class="field" x="642" y="331" text-anchor="start">vencimento</text>
+<text class="ftype" x="1028" y="331" text-anchor="end">date</text>
+<line x1="638" y1="339" x2="1030" y2="339" class="rowline"/>
+<text class="field" x="642" y="358" text-anchor="start">status</text>
+<text class="ftype" x="1028" y="358" text-anchor="end">enum</text>
+<line x1="638" y1="366" x2="1030" y2="366" class="rowline"/>
+<text class="field" x="642" y="385" text-anchor="start">baixada_em</text>
+<text class="ftype" x="964" y="385" text-anchor="end">date</text>
+<text class="null" x="1028" y="385" text-anchor="end">NULL</text>
+<line x1="638" y1="393" x2="1030" y2="393" class="rowline"/>
+<text class="field" x="642" y="412" text-anchor="start">forma_pagamento</text>
+<text class="ftype" x="964" y="412" text-anchor="end">varchar</text>
+<text class="null" x="1028" y="412" text-anchor="end">NULL</text>
+<line x1="638" y1="420" x2="1030" y2="420" class="rowline"/>
+<text class="field" x="642" y="439" text-anchor="start">valor_baixa</text>
+<text class="ftype" x="964" y="439" text-anchor="end">decimal</text>
+<text class="null" x="1028" y="439" text-anchor="end">NULL</text>
+<line x1="638" y1="447" x2="1030" y2="447" class="rowline"/>
+<text class="field" x="642" y="466" text-anchor="start">criado_em</text>
+<text class="ftype" x="1028" y="466" text-anchor="end">datetime</text>
+<rect class="card" x="36" y="353" width="420" height="168" rx="14"/>
+<path d="M36 367 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0369a1"/>
+<text class="head" x="54" y="383" text-anchor="start">usuarios</text>
+<text class="headsub" x="440" y="382" text-anchor="end">login · sem FK</text>
+<text class="field" x="54" y="421" text-anchor="start">id</text>
+<text class="ftype" x="440" y="421" text-anchor="end">int  PK</text>
+<line x1="50" y1="429" x2="442" y2="429" class="rowline"/>
+<text class="field" x="54" y="448" text-anchor="start">nome</text>
+<text class="ftype" x="440" y="448" text-anchor="end">varchar</text>
+<line x1="50" y1="456" x2="442" y2="456" class="rowline"/>
+<text class="field" x="54" y="475" text-anchor="start">email</text>
+<text class="ftype" x="440" y="475" text-anchor="end">varchar  UK</text>
+<line x1="50" y1="483" x2="442" y2="483" class="rowline"/>
+<text class="field" x="54" y="502" text-anchor="start">senha</text>
+<text class="ftype" x="440" y="502" text-anchor="end">varchar</text>
+<rect class="card" x="624" y="569" width="420" height="303" rx="14"/>
+<path d="M624 583 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0369a1"/>
+<text class="head" x="642" y="599" text-anchor="start">lancamentos</text>
+<text class="headsub" x="1028" y="598" text-anchor="end">dinheiro que passou</text>
+<text class="field" x="642" y="637" text-anchor="start">id</text>
+<text class="ftype" x="1028" y="637" text-anchor="end">int  PK</text>
+<line x1="638" y1="645" x2="1030" y2="645" class="rowline"/>
+<text class="field" x="642" y="664" text-anchor="start">tipo</text>
+<text class="ftype" x="1028" y="664" text-anchor="end">enum</text>
+<line x1="638" y1="672" x2="1030" y2="672" class="rowline"/>
+<text class="field" x="642" y="691" text-anchor="start">categoria_id</text>
+<text class="ftype" x="964" y="691" text-anchor="end">int  FK</text>
+<text class="null" x="1028" y="691" text-anchor="end">NULL</text>
+<line x1="638" y1="699" x2="1030" y2="699" class="rowline"/>
+<text class="field" x="642" y="718" text-anchor="start">descricao</text>
+<text class="ftype" x="1028" y="718" text-anchor="end">varchar</text>
+<line x1="638" y1="726" x2="1030" y2="726" class="rowline"/>
+<text class="field" x="642" y="745" text-anchor="start">valor</text>
+<text class="ftype" x="1028" y="745" text-anchor="end">decimal</text>
+<line x1="638" y1="753" x2="1030" y2="753" class="rowline"/>
+<text class="field" x="642" y="772" text-anchor="start">data</text>
+<text class="ftype" x="1028" y="772" text-anchor="end">date</text>
+<line x1="638" y1="780" x2="1030" y2="780" class="rowline"/>
+<text class="field" x="642" y="799" text-anchor="start">forma_pagamento</text>
+<text class="ftype" x="964" y="799" text-anchor="end">varchar</text>
+<text class="null" x="1028" y="799" text-anchor="end">NULL</text>
+<line x1="638" y1="807" x2="1030" y2="807" class="rowline"/>
+<text class="field" x="642" y="826" text-anchor="start">conta_id</text>
+<text class="ftype" x="964" y="826" text-anchor="end">int  FK</text>
+<text class="null" x="1028" y="826" text-anchor="end">NULL</text>
+<line x1="638" y1="834" x2="1030" y2="834" class="rowline"/>
+<text class="field" x="642" y="853" text-anchor="start">criado_em</text>
+<text class="ftype" x="1028" y="853" text-anchor="end">datetime</text>
+<rect class="chip" x="465" y="198" width="149" height="32" rx="16"/>
+<text class="chiptxt" x="540" y="219" text-anchor="middle">categoria FK NULL</text>
+<text class="card-n" x="480" y="188" text-anchor="middle">0..1</text>
+<text class="card-n" x="600" y="188" text-anchor="middle">0..N</text>
+<rect class="chip" x="277" y="295" width="149" height="32" rx="16"/>
+<text class="chiptxt" x="352" y="316" text-anchor="middle">categoria FK NULL</text>
+<text class="card-n" x="142" y="293" text-anchor="middle">0..1</text>
+<text class="card-n" x="594" y="621" text-anchor="middle">0..N</text>
+<rect class="chip" x="763" y="511" width="142" height="32" rx="16"/>
+<text class="chiptxt" x="834" y="532" text-anchor="middle">conta_id FK NULL</text>
+<text class="card-n" x="850" y="509" text-anchor="middle">0..1</text>
+<text class="card-n" x="850" y="555" text-anchor="middle">0..N*</text>
+<rect class="card" x="40" y="912" width="1000" height="133" rx="14"/>
+<line x1="540" y1="928" x2="540" y2="1029" class="rowline"/>
+<text class="notehead" x="64" y="948" text-anchor="start">O banco garante (database.sql)</text>
+<text class="notehead" x="564" y="948" text-anchor="start">A aplicação garante (PHP)</text>
+<text class="note" x="64" y="978" text-anchor="start">• categoria_id/conta_id NULL · ON DELETE SET NULL</text>
+<text class="note" x="64" y="1003" text-anchor="start">• sem UNIQUE(conta_id): 0..N no banco</text>
+<text class="note" x="64" y="1028" text-anchor="start">• ENUMs tipo/status; UK (nome, tipo) categoria</text>
+<text class="note" x="564" y="978" text-anchor="start">• baixa gera 1 lançamento (mesma transação)</text>
+<text class="note" x="564" y="1003" text-anchor="start">• desfazer baixa apaga o lançamento gerado</text>
+<text class="note" x="564" y="1028" text-anchor="start">• saldo só conta lançamento, não conta aberta</text>
+</svg>
