@@ -88,7 +88,7 @@ require __DIR__ . '/_cabecalho.php';
     <div class="grade">
         <div class="campo">
             <label for="tipo">Tipo</label>
-            <select id="tipo" name="tipo" onchange="trocarCategorias()">
+            <select id="tipo" name="tipo">
                 <option value="entrada" <?= $valores['tipo'] === 'entrada' ? 'selected' : '' ?>>Entrada (recebi)</option>
                 <option value="saida" <?= $valores['tipo'] === 'saida' ? 'selected' : '' ?>>Saída (paguei)</option>
             </select>
@@ -136,21 +136,7 @@ require __DIR__ . '/_cabecalho.php';
     </div>
 </form>
 
-<script>
-// Esconde categoria que não combina com o tipo escolhido.
-// É só conforto: o servidor confere de novo.
-function trocarCategorias() {
-    var tipo = document.getElementById('tipo').value;
-    var opcoes = document.querySelectorAll('#categoria_id option[data-tipo]');
-    opcoes.forEach(function (op) {
-        op.hidden = op.dataset.tipo !== tipo;
-        if (op.hidden && op.selected) {
-            document.getElementById('categoria_id').value = '';
-        }
-    });
-}
-trocarCategorias();
-</script>
+<script src="assets/categorias.js"></script>
 </main>
 </body>
 </html>

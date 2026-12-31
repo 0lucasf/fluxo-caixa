@@ -83,7 +83,7 @@ require __DIR__ . '/_cabecalho.php';
         </td>
         <td>
             <?php if (!$l['conta_id']): ?>
-            <form class="inline" method="post" onsubmit="return confirm('Excluir este lançamento?')">
+            <form class="inline" method="post" data-confirm="Excluir este lançamento?">
                 <?= campoCsrf() ?>
                 <input type="hidden" name="acao" value="excluir">
                 <input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
@@ -104,5 +104,6 @@ require __DIR__ . '/_cabecalho.php';
 </table>
 <?php endif; ?>
 </main>
+<script src="assets/confirmar.js"></script>
 </body>
 </html>

@@ -23,6 +23,8 @@ jobs:
         run: |
           find . -name '*.php' -not -name 'config.php' -print0 |
             xargs -0 -n1 php -l
+      - name: Testes de segurança (login, headers, demo)
+        run: php tests/seguranca.php
 
   schema:
     name: MariaDB 10.11 real (schema, integração, backup/restauração)

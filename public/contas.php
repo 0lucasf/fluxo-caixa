@@ -135,14 +135,14 @@ require __DIR__ . '/_cabecalho.php';
                 </span>
                 <button class="botao mini" type="submit"><?= $conta['tipo'] === 'pagar' ? 'Paguei' : 'Recebi' ?></button>
             </form>
-            <form class="inline" method="post" onsubmit="return confirm('Cancelar esta conta?')">
+            <form class="inline" method="post" data-confirm="Cancelar esta conta?">
                 <?= campoCsrf() ?>
                 <input type="hidden" name="acao" value="cancelar">
                 <input type="hidden" name="id" value="<?= (int) $conta['id'] ?>">
                 <button class="botao mini perigo" type="submit">Cancelar conta</button>
             </form>
             <?php elseif ($conta['status'] === 'baixada'): ?>
-            <form class="inline" method="post" onsubmit="return confirm('Desfazer a baixa? O lançamento sai do caixa e a conta reabre.')">
+            <form class="inline" method="post" data-confirm="Desfazer a baixa? O lançamento sai do caixa e a conta reabre.">
                 <?= campoCsrf() ?>
                 <input type="hidden" name="acao" value="desfazer">
                 <input type="hidden" name="id" value="<?= (int) $conta['id'] ?>">
@@ -155,5 +155,6 @@ require __DIR__ . '/_cabecalho.php';
 </table>
 <?php endif; ?>
 </main>
+<script src="assets/confirmar.js"></script>
 </body>
 </html>
