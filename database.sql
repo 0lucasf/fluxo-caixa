@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS contas (
     forma_pagamento VARCHAR(30) NULL,
     valor_baixa DECIMAL(10,2) NULL,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT ck_conta_valor CHECK (valor > 0),
+    CONSTRAINT ck_conta_baixa CHECK (valor_baixa IS NULL OR valor_baixa > 0),
     CONSTRAINT fk_conta_categoria FOREIGN KEY (categoria_id)
         REFERENCES categorias (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -51,6 +53,7 @@ CREATE TABLE IF NOT EXISTS lancamentos (
     forma_pagamento VARCHAR(30) NULL,
     conta_id INT UNSIGNED NULL,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT ck_lanc_valor CHECK (valor > 0),
     CONSTRAINT fk_lanc_categoria FOREIGN KEY (categoria_id)
         REFERENCES categorias (id) ON DELETE SET NULL,
     CONSTRAINT fk_lanc_conta FOREIGN KEY (conta_id)

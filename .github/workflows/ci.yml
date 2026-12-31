@@ -25,7 +25,7 @@ jobs:
             xargs -0 -n1 php -l
 
   schema:
-    name: Importa database.sql no MariaDB 10.11
+    name: MariaDB 10.11 real (schema, integração, backup/restauração)
     runs-on: ubuntu-latest
     services:
       mariadb:
@@ -39,9 +39,33 @@ jobs:
           --health-interval=5s --health-timeout=3s --health-retries=20
     steps:
       - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring
       - name: Importar schema e exemplos (duas vezes, sem duplicar)
         run: |
           mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE IF NOT EXISTS fluxo_caixa CHARACTER SET utf8mb4;"
           mysql -h 127.0.0.1 -uroot -proot -D fluxo_caixa < database.sql
           mysql -h 127.0.0.1 -uroot -proot -D fluxo_caixa < database.sql
           mysql -h 127.0.0.1 -uroot -proot -N -e "SHOW TABLES FROM fluxo_caixa;"
+
+      - name: Testes de integração contra o MariaDB real
+        env:
+          TEST_DSN: 'mysql:host=127.0.0.1;dbname=fluxo_caixa;charset=utf8mb4'
+          TEST_USER: root
+          TEST_PASS: root
+        run: php tests/integracao.php
+      - name: Backup com mysqldump e restauração em banco novo
+        run: |
+          for t in $(mysql -h 127.0.0.1 -uroot -proot -N -e "SHOW TABLES FROM fluxo_caixa"); do
+            echo "$t $(mysql -h 127.0.0.1 -uroot -proot -N -e "SELECT COUNT(*) FROM fluxo_caixa.$t")"
+          done > /tmp/antes.txt
+          mysqldump -h 127.0.0.1 -uroot -proot fluxo_caixa > /tmp/backup.sql
+          mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE fluxo_caixa_restaurado CHARACTER SET utf8mb4;"
+          mysql -h 127.0.0.1 -uroot -proot fluxo_caixa_restaurado < /tmp/backup.sql
+          for t in $(mysql -h 127.0.0.1 -uroot -proot -N -e "SHOW TABLES FROM fluxo_caixa_restaurado"); do
+            echo "$t $(mysql -h 127.0.0.1 -uroot -proot -N -e "SELECT COUNT(*) FROM fluxo_caixa_restaurado.$t")"
+          done > /tmp/depois.txt
+          diff /tmp/antes.txt /tmp/depois.txt
+          cat /tmp/depois.txt
