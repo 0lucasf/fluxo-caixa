@@ -82,3 +82,21 @@ input, select, textarea {
 .login-caixa { max-width: 380px; margin: 60px auto; }
 small { color: #7a6a4f; font-family: Arial, sans-serif; }
 form.inline { display: inline; margin: 0; }
+
+/* Acessibilidade e celular: foco visível para quem navega por
+   teclado e tabela larga rolando na horizontal em vez de
+   estourar a largura da tela. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #e07b24;
+    outline-offset: 2px;
+}
+@media (max-width: 640px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    th, td { white-space: nowrap; }
+    .detalhe dl { grid-template-columns: 1fr; }
+}
